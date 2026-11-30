@@ -1,30 +1,30 @@
+temp = 2
 
-video_game = input('Do you prefer minecraft or age of empires? ').lower()
+# Once one of the conditions is True, the program moves past
+# the if-elif-else statement.
 
-# If the "Enter" button is clicked on the keyboard
-# without typing anything in, an empty string will
-# be returned by the input() function on line 2.
+# If the program already determined that the temperature is
+# less than zero, does it still have to check if it is less
+# than 10?
 
-# An empty string has a length of zero because it does
-# not contain any characters.
-print(f'\nlen(video_game): {len(video_game)}')
+if temp < 0:
+    print('Wear your thickest winter coat!')
 
-print('\nvideo_game:', video_game, '\n')
+elif temp < 10:
+    print('Wear your winter jacket!')
 
-print(f'video_game == \'minecraft\': {video_game == 'minecraft'}')
-
-print(f'video_game == \'age of empires\': {video_game == 'age of empires'}')
-
-# If the condition (video_game == 'minecraft') on line number 25
-# evaluates to True, the instruction on line 26 will be executed
-# and no other conditions in the if-elif-else statement will be
-# evaluated.
-
-# Only one of the print statements in the if-elif-else statement
-# below will be executed.
-if video_game == 'minecraft':
-	print('\nYou selected minecraft.')
-elif video_game == 'age of empires':
-	print('\nYou selected age of empires.')
 else:
-	print('\nYou selected neither minecraft nor age of empires.')
+    print('Wear your light jacket!')
+
+# Unlike the above, use two separate if statements when
+# the conditions are not related to each other.
+
+morning = True
+snowing = True
+
+# Why is it wrong to use an if-elif statement for checking
+# whether it's morning and snowing?
+if morning:
+    print("Make coffee.")
+elif snowing:
+    print("Wear snow shoes.")
