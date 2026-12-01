@@ -12,8 +12,6 @@ First, install Project A's dependencies globally:
 pip install -r project_a/requirements.txt
 ```
 
-Notice the dependency conflicts that emerge in the terminal.
-
 Run Project A:
 
 ```bash
