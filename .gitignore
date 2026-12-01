@@ -18,6 +18,3 @@ __pycache__/
 
 # Zip files
 *.zip
-
-# Don't ignore virtual_env.zip.
-!virtual_env.zip
