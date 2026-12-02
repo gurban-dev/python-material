@@ -1,7 +1,8 @@
-import numpy as np
+﻿from fastapi import FastAPI
 
-print("Project B: My Calculator")
+app = FastAPI()
 
-numbers = np.array([10, 20, 30, 40])
-
-print(f"Average: {np.mean(numbers)}")
+# fastapi dev project_b/main.py
+@app.get("/")
+def hello_world():
+    return {"message": "Hello, World!"}

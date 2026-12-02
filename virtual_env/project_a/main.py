@@ -1,7 +1,9 @@
-import numpy as np
+﻿import warnings
+from fastapi import FastAPI
 
-print("Project A: My Calculator")
+app = FastAPI(openapi_prefix="/api")
 
-number = np.float_(3.14)
-
-print(f"My number is: {number}")
+# fastapi dev project_a/main.py
+@app.get("/")
+def hello_world():
+    return {"message": "Hello, World!"}

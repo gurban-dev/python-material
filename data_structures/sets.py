@@ -26,8 +26,8 @@ items = {1.0, 1.0, 1, 1, 'Venice', "Venice"}
 
 # Sets keep only unique elements.
 # Two values are considered the same if:
-#   - their hashes are equal, and
-#   - they compare equal with ==
+# • their hashes are equal, and
+# • they compare equal with ==
 
 # Since 1 == 1.0 evaluates to True and hash(1) == hash(1.0) evaluates
 # to True, the set treats them as duplicates and keeps only the first
