@@ -32,3 +32,58 @@ Project A fails during startup with a `TypeError` because its code calls `FastAP
 ## Why a virtual environment fixes this
 
 Each project can have its own virtual environment and install its own `requirements.txt` there. Project A then keeps FastAPI 0.118.3 while Project B uses FastAPI 0.165.0; installing one project's dependencies does not replace the other's packages.
+
+
+# Python Virtual Environment Setup with uv
+
+## Linux
+
+Create a virtual environment folder named `.venv`:
+
+```bash
+uv venv --python 3.14 --prompt .venv
+```
+
+Activate the virtual environment:
+
+```bash
+source .venv/bin/activate
+```
+
+Alternatively:
+
+```bash
+. .venv/bin/activate
+```
+
+## Windows
+
+Create a virtual environment folder named `.venv`:
+
+```powershell
+uv venv --python 3.14 --prompt .venv
+```
+
+### PowerShell
+
+Activate the virtual environment:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### Command Prompt (CMD)
+
+Activate the virtual environment:
+
+```cmd
+.venv\Scripts\activate.bat
+```
+
+## Deactivate the Virtual Environment
+
+The following command works on both Linux and Windows:
+
+```bash
+deactivate
+```
