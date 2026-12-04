@@ -87,3 +87,31 @@ The following command works on both Linux and Windows:
 ```bash
 deactivate
 ```
+
+### Register the virtual environment folder as a kernel
+
+A Jupyter kernel is the computational engine that executes the code contained in a Jupyter notebook. Registering your virtual environment as a kernel allows you to select that environment in Jupyter and execute notebook code using its installed packages.
+
+#### 1. Install IPython Kernel (ipykernel)
+
+**Linux / macOS (Bash) / Windows (PowerShell):**
+
+```bash
+python -m pip install ipykernel
+```
+
+### Register the virtual environment folder as a kernel
+
+**Linux / macOS (Bash):**
+
+```bash
+python -m ipykernel install --user --name=.venv --display-name "(.venv)"
+```
+
+**Windows (PowerShell):**
+
+```bash
+python -m ipykernel install --user --name .venv --display-name "(.venv)"
+```
+
+In Jupyter, the kernel is the computational engine that executes code contained in the notebook.
