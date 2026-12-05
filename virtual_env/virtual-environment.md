@@ -6,19 +6,57 @@ Project A requires FastAPI 0.118.3. Project B requires FastAPI 0.165.0. Both pro
 
 Open a terminal in the `virtual_env` folder (the folder containing `project_a` and `project_b`). Use the same Python interpreter for all the commands below, and do not activate a virtual environment for this demonstration. If your shell already has one activated, run `deactivate` first.
 
+# Python Virtual Environment Setup with uv
+
+## Linux / macOS
+
+Create a virtual environment folder named `.shared_venv`:
+
+```bash
+python3.14 -m venv .shared_venv
+```
+
+Activate the virtual environment:
+
+```bash
+source .shared_venv/bin/activate
+```
+
+Alternatively:
+
+```bash
+. .shared_venv/bin/activate
+```
+
+## Windows PowerShell
+
+Create a virtual environment folder named `.shared_venv`:
+
+```powershell
+python3.14 -m venv .shared_venv
+```
+
+Activate the virtual environment:
+
+```powershell
+.shared_venv\Scripts\Activate.ps1
+```
+
 Install Project A's dependencies and start Project A:
 
 ```bash
-pip install -r project_a/requirements.txt
+python -m pip install -r project_a/requirements.txt
 fastapi dev project_a/main.py
 ```
+
+python -m will ensure that packages are installed in the virtual environment folder that is currently activated.
 
 Project A should start successfully. Stop the server with `Ctrl+C` before continuing.
 
 Install Project B's dependencies into the same interpreter:
 
 ```bash
-pip install -r project_b/requirements.txt
+python -m pip install -r project_b/requirements.txt
 ```
 
 This installs FastAPI 0.165.0, replacing Project A's pinned FastAPI 0.118.3. Now start Project A again:
@@ -36,12 +74,12 @@ Each project can have its own virtual environment and install its own `requireme
 
 # Python Virtual Environment Setup with uv
 
-## Linux
+## Linux / macOS
 
 Create a virtual environment folder named `.venv`:
 
 ```bash
-uv venv --python 3.14 --prompt .venv
+python3.14 -m venv .venv
 ```
 
 Activate the virtual environment:
@@ -56,15 +94,13 @@ Alternatively:
 . .venv/bin/activate
 ```
 
-## Windows
+## Windows PowerShell
 
 Create a virtual environment folder named `.venv`:
 
 ```powershell
-uv venv --python 3.14 --prompt .venv
+python3.14 -m venv .venv
 ```
-
-### PowerShell
 
 Activate the virtual environment:
 
