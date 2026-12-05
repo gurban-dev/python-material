@@ -68,15 +68,15 @@ class Country:
 	def __init__(self, country_name):
 		self.country_name = country_name
 
-	def __str__(self):
-		# return f"\n{self.country_name}"
-		return "\n" + self.country_name
+	# def __str__(self):
+	# 	# return f"\n{self.country_name}"
+	# 	return "\n" + self.country_name
 
 	# Determines the way a list of Country objects would be
 	# displayed when printing the list.
-	def __repr__(self):
-		return self.country_name
-	
+	# def __repr__(self):
+	# 	return self.country_name
+
 	# Determines how two different Country objects are compared.
 	# Think about what attributes should be compared for this class
 	# when deciding if two different Country objects are equal.

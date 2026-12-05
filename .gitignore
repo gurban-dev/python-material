@@ -4,6 +4,7 @@ timestamp.txt
 
 # Virtual Environments
 .venv/
+.shared_venv/
 
 # Python Libraries
 Lib/
