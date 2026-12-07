@@ -59,7 +59,7 @@ Install Project B's dependencies into the same interpreter:
 python -m pip install -r project_b/requirements.txt
 ```
 
-This installs FastAPI 0.165.0, replacing Project A's pinned FastAPI 0.118.3. Now start Project A again:
+This installs FastAPI 0.165.0, replacing Project A's specified FastAPI 0.118.3. Now start Project A again:
 
 ```bash
 fastapi dev project_a/main.py
@@ -72,7 +72,7 @@ Project A fails during startup with a `TypeError` because its code calls `FastAP
 Each project can have its own virtual environment and install its own `requirements.txt` there. Project A then keeps FastAPI 0.118.3 while Project B uses FastAPI 0.165.0; installing one project's dependencies does not replace the other's packages.
 
 
-# Python Virtual Environment Setup with uv
+# Python Virtual Environment Setup
 
 ## Linux / macOS
 
