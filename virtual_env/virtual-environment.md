@@ -2,6 +2,16 @@
 
 Project A requires FastAPI 0.118.3. Project B requires FastAPI 0.165.0. Both projects install into whichever Python interpreter `python` currently selects. If you install both projects' requirements into that same interpreter, installing B replaces A's FastAPI version.
 
+To zip the virtual_env folder in the python-material directory:
+
+zip -r virtual_env.zip virtual_env -x "*.shared_venv*" "*__pycache__*"
+
+The asterisk (*) makes sure that content inside the .shared_venv virtual environment folder are also excluded from being zipped.
+
+The asterisk before __pycache__ makes sure that the zip command should begin excluding content starting at __pycache__.
+
+The asterisk after __pycache__ makes sure that the contents inside __pycache__ are excluded from being zipped.
+
 ## Reproduce the problem
 
 Open a terminal in the `virtual_env` folder (the folder containing `project_a` and `project_b`). Use the same Python interpreter for all the commands below, and do not activate a virtual environment for this demonstration. If your shell already has one activated, run `deactivate` first.
