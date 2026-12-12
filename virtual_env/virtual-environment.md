@@ -52,6 +52,8 @@ Activate the virtual environment:
 .shared_venv\Scripts\Activate.ps1
 ```
 
+## Install and Run the Projects
+
 Install Project A's dependencies and start Project A:
 
 ```bash

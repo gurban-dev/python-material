@@ -1,5 +1,4 @@
-﻿import warnings
-from fastapi import FastAPI
+﻿from fastapi import FastAPI
 
 app = FastAPI(openapi_prefix="/api")
 
