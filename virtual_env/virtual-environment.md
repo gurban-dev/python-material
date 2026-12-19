@@ -46,6 +46,12 @@ Alternatively:
 
 ## Windows PowerShell
 
+To create a virtural environment folder, use the following template:
+
+```bash
+python -m venv .<virtual-environment-folder-name>
+```
+
 Create a virtual environment folder named `.shared_venv`:
 
 ```powershell
@@ -56,6 +62,12 @@ Activate the virtual environment:
 
 ```powershell
 .shared_venv\Scripts\Activate.ps1
+```
+
+If Windows is blocking PowerShell scripts, change your execution policy:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 
 ## Install and Run the Projects
