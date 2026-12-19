@@ -1,6 +1,6 @@
-# Polymorphism allows a child class share a method name with its
-# parent class, allowing the child's version to override the
-# parent's and behave differently.
+# Polymorphism allows different classes to implement methods with
+# the same name but different behaviors. In inheritance, a child
+# class can override a method inherited from its parent class.
 
 # Two empty lines should be reserved above a class definition.
 
@@ -30,8 +30,8 @@ class Mammal(object):
 # The Dog class inherits from the Mammal class.
 class Dog(Mammal):
 	'''
-	Dog's __init__() method calls its parent's __init__() method passing
-	'Dog' as the species.
+	Dog's constructor method calls its parent's __init__() method
+	passing 'Dog' as the species.
 
 	Besides the "self" parameter, the __init__() method doesn't accept
 	any other parameters.'''
@@ -50,13 +50,11 @@ class Dog(Mammal):
 
 # The Cat class inherits from the Mammal class.
 class Cat(Mammal):
-	# The __init__() method calls the parent's __init__() method
-	# passing 'Cat' as the species.
+	# Cat's constructor method calls the parent's __init__()
+	# method passing 'Cat' as the species.
 	def __init__(self):
 		super().__init__('Cat')
 
 	# The make_sound() method overrides the parent's make_sound() method.
 	def make_sound(self):
 		print('Meow\n')
-
-cat = Cat()

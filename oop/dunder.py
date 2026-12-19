@@ -9,37 +9,34 @@
 # These define how objects act with built-in operations:
 
 # Addition
-# - __add__(self, other)   -> a + b
+# __add__(self, other)  -> num1 + num2
 
 # Printing / String Representation
-# - __str__(self)  -> determines what gets shown when you print or format
+# __str__(self)  -> determines what gets shown when you print or format
 # 					an object.
 
-# "Country: {}".format(luxembourg1)
-
-# - __repr__(self) -> __repr__ is used when Python needs a representation
-#   					of the object inside another structure or when no
+# __repr__(self) -> __repr__ is used when Python needs a representation
+#   				of the object inside another structure or when no
 # 					__str__ is available.
 
 # Comparisons
-# - __eq__(self, other) -> a == b
+# __eq__(self, other) -> num1 == num2
 
-#   This method corresponds to a specific comparison operator.
+# This method corresponds to a specific comparison operator.
 
 
 # Dunder Variables (data)
 
 # These store or expose information about objects:
 
-# Object identity & structure
-# - __dict__  -> dictionary of an object’s attributes
-# - __class__ -> the class the object belongs to
+# Object identity
+# __class__ -> the class the object belongs to
 
 # Class / definition info
-# - __name__   -> name of a class, function, or module
+# __name__   -> name of a class, function, or module
 
 # Special execution context
-# - __name__ == "__main__" when a file is run directly:
+# __name__ == "__main__" when a file is run directly:
 
 # if __name__ == "__main__":
 

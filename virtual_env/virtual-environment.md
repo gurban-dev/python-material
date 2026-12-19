@@ -20,6 +20,12 @@ Open a terminal in the `virtual_env` folder (the folder containing `old_project`
 
 ## Linux / macOS
 
+To create a virtural environment folder, use the following template:
+
+```bash
+python<python-version> -m venv .<virtual-environment-folder-name>
+```
+
 Create a virtual environment folder named `.shared_venv`:
 
 ```bash
@@ -43,7 +49,7 @@ Alternatively:
 Create a virtual environment folder named `.shared_venv`:
 
 ```powershell
-python3.14 -m venv .shared_venv
+python -m venv .shared_venv
 ```
 
 Activate the virtual environment:
@@ -82,7 +88,6 @@ The old project fails during startup with a `TypeError` because its code calls `
 ## Why a virtual environment fixes this
 
 Each project can have its own virtual environment folder and install the dependencies specified in its own requirements.txt file. The old project then keeps FastAPI 0.118.3 while the new project uses FastAPI 0.165.0; installing one project's dependencies does not replace the other's packages.
-
 
 # Python Virtual Environment Setup
 
@@ -123,11 +128,11 @@ Alternatively:
 Create two virtual environment folders named `.old_project_venv` and `.new_project_venv`:
 
 ```powershell
-python3.14 -m venv .old_project_venv
+python -m venv .old_project_venv
 ```
 
 ```powershell
-python3.14 -m venv .new_project_venv
+python -m venv .new_project_venv
 ```
 
 Activate the virtual environments:
