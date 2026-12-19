@@ -1,22 +1,22 @@
 # Demonstrate why projects need separate virtual environments
 
-Project A requires FastAPI 0.118.3. Project B requires FastAPI 0.165.0. Both projects install into whichever Python interpreter `python` currently selects. If you install both projects' requirements into that same interpreter, installing B replaces A's FastAPI version.
+The old project requires FastAPI 0.118.3. The new project requires FastAPI 0.165.0. Both projects install into whichever Python interpreter `python` currently selects. If you install both projects' requirements into that same interpreter, installing B replaces A's FastAPI version.
 
 To zip the virtual_env folder in the python-material directory:
 
 zip -r virtual_env.zip virtual_env -x "*.shared_venv*" "*__pycache__*"
 
-The asterisk (*) makes sure that content inside the .shared_venv virtual environment folder are also excluded from being zipped.
+The asterisk (*) ensures that the contents inside the .shared_venv virtual environment folder are also excluded from the ZIP archive.
 
-The asterisk before __pycache__ makes sure that the zip command should begin excluding content starting at __pycache__.
+The asterisk before __pycache__ ensures that the ZIP command matches paths containing __pycache__.
 
-The asterisk after __pycache__ makes sure that the contents inside __pycache__ are excluded from being zipped.
+The asterisk after __pycache__ ensures that the contents inside __pycache__ are excluded from the ZIP archive.
 
 ## Reproduce the problem
 
-Open a terminal in the `virtual_env` folder (the folder containing `project_a` and `project_b`). Use the same Python interpreter for all the commands below, and do not activate a virtual environment for this demonstration. If your shell already has one activated, run `deactivate` first.
+Open a terminal in the `virtual_env` folder (the folder containing `old_project` and `new_project`). Use the same Python interpreter for all the commands below, and do not activate a virtual environment for this demonstration. If your shell already has one activated, run `deactivate` first.
 
-# Python Virtual Environment Setup with uv
+# Python Virtual Environment Setup
 
 ## Linux / macOS
 
@@ -54,70 +54,90 @@ Activate the virtual environment:
 
 ## Install and Run the Projects
 
-Install Project A's dependencies and start Project A:
+Install the old project's dependencies and start the old project:
 
 ```bash
-python -m pip install -r project_a/requirements.txt
-fastapi dev project_a/main.py
+python -m pip install -r old_project/requirements.txt
+fastapi dev old_project/main.py
 ```
 
-python -m will ensure that packages are installed in the virtual environment folder that is currently activated.
+python -m pip ensures that packages are installed using the Python interpreter associated with the currently activated virtual environment.
 
-Project A should start successfully. Stop the server with `Ctrl+C` before continuing.
+The old project should start successfully. Stop the server with `Ctrl+C` before continuing.
 
-Install Project B's dependencies into the same interpreter:
+Install the new project's dependencies into the same interpreter:
 
 ```bash
-python -m pip install -r project_b/requirements.txt
+python -m pip install -r new_project/requirements.txt
 ```
 
-This installs FastAPI 0.165.0, replacing Project A's specified FastAPI 0.118.3. Now start Project A again:
+This installs FastAPI 0.165.0, replacing the old project's specified FastAPI 0.118.3. Now start the old project again:
 
 ```bash
-fastapi dev project_a/main.py
+fastapi dev old_project/main.py
 ```
 
-Project A fails during startup with a `TypeError` because its code calls `FastAPI(openapi_prefix="/api")`, and FastAPI 0.165.0 no longer accepts the `openapi_prefix` argument. Project B's installation changed the shared interpreter's FastAPI version, breaking Project A.
+The old project fails during startup with a `TypeError` because its code calls `FastAPI(openapi_prefix="/api")`, and FastAPI 0.165.0 no longer accepts the `openapi_prefix` argument. The new project's installation changed the shared interpreter's FastAPI version, breaking the old project.
 
 ## Why a virtual environment fixes this
 
-Each project can have its own virtual environment and install its own `requirements.txt` there. Project A then keeps FastAPI 0.118.3 while Project B uses FastAPI 0.165.0; installing one project's dependencies does not replace the other's packages.
+Each project can have its own virtual environment folder and install the dependencies specified in its own requirements.txt file. The old project then keeps FastAPI 0.118.3 while the new project uses FastAPI 0.165.0; installing one project's dependencies does not replace the other's packages.
 
 
 # Python Virtual Environment Setup
 
 ## Linux / macOS
 
-Create a virtual environment folder named `.venv`:
+Create two virtual environment folders named .old_project_venv and .new_project_venv:
 
 ```bash
-python3.14 -m venv .venv
+python3.14 -m venv .old_project_venv
 ```
 
-Activate the virtual environment:
+```bash
+python3.14 -m venv .new_project_venv
+```
+
+Activate the virtual environments:
 
 ```bash
-source .venv/bin/activate
+source .old_project_venv/bin/activate
+```
+
+```bash
+source .new_project_venv/bin/activate
 ```
 
 Alternatively:
 
 ```bash
-. .venv/bin/activate
+. .old_project_venv/bin/activate
+```
+
+```bash
+. .new_project_venv/bin/activate
 ```
 
 ## Windows PowerShell
 
-Create a virtual environment folder named `.venv`:
+Create two virtual environment folders named `.old_project_venv` and `.new_project_venv`:
 
 ```powershell
-python3.14 -m venv .venv
+python3.14 -m venv .old_project_venv
 ```
 
-Activate the virtual environment:
+```powershell
+python3.14 -m venv .new_project_venv
+```
+
+Activate the virtual environments:
 
 ```powershell
-.venv\Scripts\Activate.ps1
+.old_project_venv\Scripts\Activate.ps1
+```
+
+```powershell
+.new_project_venv\Scripts\Activate.ps1
 ```
 
 ### Command Prompt (CMD)
@@ -148,7 +168,7 @@ A Jupyter kernel is the computational engine that executes the code contained in
 python -m pip install ipykernel
 ```
 
-### Register the virtual environment folder as a kernel
+Suppose the virtual environment folder was named `.venv`.
 
 **Linux / macOS (Bash):**
 
