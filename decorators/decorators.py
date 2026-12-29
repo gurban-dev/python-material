@@ -8,38 +8,23 @@ Logging and debugging: Inspect function calls, arguments,
 and return values without modifying the original function.
 '''
 
-# A three-layer function is the conventional approach
-# for handling arguments in decorators.
-def func(function):
-	# The parameter 'function' is expected to be assigned
-	# a function that was passed as an argument to this
-	# func() function.
+# Three layers are used to receive the original function,
+# define a wrapper, and return the wrapper.
+def decorator_func(function):
+	# The parameter 'function' references the original function
+	# that was passed to decorator_func() as an argument.
 
-	# *args and **kwargs means that the function "f"
-	# can accept any number of positional and keyword
-	# arguments.
+	# *args collects positional arguments into a tuple.
+	# **kwargs collects keyword arguments into a dictionary.
 	def wrapper(*args, **kwargs):
 		print(f"Function name: {function.__name__}")
 
-		pos_args = ""
-
-		# 'args' references a tuple.
 		if args:
-			pos_args = ", ".join(str(arg) for arg in args)
+			print("Positional arguments:", args)
 
-			print("Positional arguments:", pos_args)
-		
-		keyword_args = ""
-		
-		# 'kwargs' references a dictionary.
 		if kwargs:
-			keyword_args = ", ".join(
-				f"{key}={value}" for key, value in kwargs.items()
-			)
+			print("Keyword arguments:", kwargs)
 
-			print("Keyword arguments:", keyword_args, '\n')
-
-		# return_val = sum(5, 6)
 		return_val = function(*args, **kwargs)
 
 		print('return_val:', return_val)
@@ -48,45 +33,48 @@ def func(function):
 
 		return return_val
 
-	# Calls wrapper immediately and returns its
-	# return value
-	# return wrapper()
+	# return wrapper returns the wrapper function itself.
+	# It does not execute wrapper().
 
-	# Returns the function object which is a reference to
-	# the wrapper() function in this case that is stored
-	# in memory.
+	# This allows Python to replace the original function
+	# with wrapper while keeping the same function name.
+
+	# The wrapper executes when say_hello() is subsequently called.
 
 	# Remember that functions are first-class objects, so
 	# they can be assigned to variables.
 
-	# If you don't return anything, then the decorator has
-	# nothing to replace the original function with so the
-	# decorated function name (func2) gets overwritten with
-	# None.
+	# The original function is still accessible through the
+	# 'function' variable inside wrapper().
+
+	# The original function name now refers to the wrapper
+	# function when called outside the decorator.
 	return wrapper
 
-# func2() is being decorated with @func.
-@func
-def func2():
-	print('I am func2.')
+# say_hello() is being decorated with @decorator_func.
 
-# Produces the same outcome as putting the @func
-# decorator on the line above the func2() function.
-# func2 = func(func2)
+# The decorator_func() function is accepting say_hello as a
+# parameter.
+@decorator_func
+def say_hello():
+	print('Hello!')
 
-print('func2():')
-func2()
+# The following has the same effect as the decorator on line 53:
+# say_hello = decorator_func(say_hello)
 
-@func
-def sum(num1, num2):
+print('say_hello():')
+say_hello()
+
+@decorator_func
+def add(num1, num2):
 	print(f'num1: {num1}, num2: {num2}')
 
 	return num1 + num2
 
 # The same as:
-# sum = func(sum)
+# add = decorator_func(add)
 
-print('sum(5, num2=6):\n')
-total = sum(5, num2=6)
+print('add(5, num2=6):')
+total = add(5, num2=6)
 
 # print('total:', total)
