@@ -1,4 +1,4 @@
-# 10-Minute Python Lesson: Introduction to `uv`
+# Introduction to `uv`
 
 **Level:** Beginner  
 **Duration:** Approximately 10 minutes  
@@ -16,7 +16,7 @@ By the end of this lesson, the student should understand:
 
 ---
 
-## 1. What is `uv`? (2 minutes)
+## 1. What is `uv`?
 
 Start by asking:
 
@@ -54,7 +54,7 @@ It can handle:
 
 **Important clarification:** `uv` does not make `pip` obsolete. Pip is still widely used. Rather, `uv` offers a more comprehensive alternative that can replace pip in many everyday workflows.
 
-## 2. Why use `uv` instead of just `pip`? (2 minutes)
+## 2. Why use `uv` instead of just `pip`?
 
 | Feature | pip | uv |
 |---|---|---|
@@ -102,7 +102,7 @@ This makes it easier to reproduce the same dependency environment on another com
 
 ---
 
-## 3. Let's use `uv`! (4 minutes)
+## 3. Let's use `uv`!
 
 This is the practical part. Have the student follow along.
 
