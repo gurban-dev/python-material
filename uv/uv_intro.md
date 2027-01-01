@@ -1,12 +1,8 @@
 # Introduction to `uv`
 
-**Level:** Beginner  
-**Duration:** Approximately 10 minutes  
-**Format:** Short explanation, live demonstration, and knowledge check
+## Objectives
 
-## Lesson objective
-
-By the end of this lesson, the student should understand:
+Understand:
 
 - What `uv` is.
 - Why developers may use it instead of relying only on `pip`.
@@ -17,8 +13,6 @@ By the end of this lesson, the student should understand:
 ---
 
 ## 1. What is `uv`?
-
-Start by asking:
 
 > When we want to use an external Python library, such as FastAPI or Requests, how do we install it?
 
@@ -40,7 +34,7 @@ However, Python developers need to do more than install packages. They also need
 
 This is where **uv** comes in.
 
-`uv` is a modern Python package and project manager developed by Astral. It is written in Rust and designed to be very fast.
+`uv` is a modern Python package and project manager developed by Astral.
 
 Think of it as a tool that brings several Python development tasks together under one command-line interface.
 
@@ -66,7 +60,7 @@ It can handle:
 | Speed | Standard | Designed to be very fast |
 | Project management | Limited | Built in |
 
-Explain the most important differences.
+The most important differences.
 
 ### 1. Speed
 
@@ -104,8 +98,6 @@ This makes it easier to reproduce the same dependency environment on another com
 
 ## 3. Let's use `uv`!
 
-This is the practical part. Have the student follow along.
-
 We'll create a small Python project that uses the `requests` package.
 
 ### Step 1: Install uv
@@ -120,20 +112,26 @@ For example, on Windows using PowerShell:
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
+On Linux and macOS:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
 Verify the installation:
 
 ```bash
 uv --version
 ```
 
-Explain that this confirms uv is installed and available from the terminal.
+This confirms uv is installed and available from the terminal.
 
 ### Step 2: Create a project
 
 Run:
 
 ```bash
-uv init my_project
+uv init uv_project
 ```
 
 This creates a new project directory.
@@ -141,20 +139,18 @@ This creates a new project directory.
 Navigate into it:
 
 ```bash
-cd my_project
+cd uv_project
 ```
 
-Explain that uv has generated some files. The important ones include:
+uv has generated some files. The important ones include:
 
 ```text
-my_project/
+uv_project/
 ├── .python-version
 ├── main.py
 ├── pyproject.toml
 └── README.md
 ```
-
-Explain each:
 
 - `main.py`: Our Python application.
 - `pyproject.toml`: Contains project configuration and dependencies.
@@ -179,7 +175,7 @@ With uv, we write:
 uv add requests
 ```
 
-Explain what happens:
+What happens:
 
 1. uv adds Requests to the project's dependencies.
 2. It creates a virtual environment if necessary.
@@ -208,7 +204,7 @@ Now run:
 uv run main.py
 ```
 
-Explain that `uv run` runs the application in the project's environment. You do not need to manually activate the virtual environment first.
+`uv run` runs the application in the project's environment. You do not need to manually activate the virtual environment first.
 
 The program sends an HTTP GET request to a test endpoint and prints the response status code and JSON data. An internet connection is required.
 
@@ -228,8 +224,6 @@ dependencies = [
 ]
 ```
 
-Explain:
-
 This file tells uv which dependencies our project needs. The exact Python requirement and Requests version may differ depending on the environment and when the project was created.
 
 Now imagine another developer downloads our project. They can run:
@@ -244,9 +238,7 @@ This is particularly useful when working in teams.
 
 ---
 
-## 4. Quick knowledge check (2 minutes)
-
-Ask the student these five questions.
+## 4. Quick knowledge check
 
 ### Question 1
 
@@ -312,8 +304,6 @@ C. Only when using Requests.
 
 ## 5. Final recap
 
-Finish the lesson by explaining:
-
 Think of `pip` as a tool primarily designed to install Python packages.
 
 Think of `uv` as a broader tool that can manage the entire Python project environment.
@@ -335,7 +325,7 @@ This is useful when working with existing projects that already use traditional 
 | Command | Purpose |
 |---|---|
 | `uv --version` | Check uv installation |
-| `uv init my_project` | Create a project |
+| `uv init uv_project` | Create a project |
 | `uv add requests` | Add a dependency |
 | `uv remove requests` | Remove a dependency |
 | `uv run main.py` | Run Python code |
@@ -345,20 +335,14 @@ This is useful when working with existing projects that already use traditional 
 
 **Official documentation:** <https://docs.astral.sh/uv/>
 
-## Teaching recommendation
-
-Do not spend too much time explaining every command or configuration file today.
-
-The student should leave understanding three fundamental concepts:
+Three fundamental concepts:
 
 1. **Package management:** How we install and manage external libraries.
 2. **Environment management:** How we isolate project dependencies so different projects do not interfere with one another.
 3. **Dependency management:** How we help other developers reproduce our project's environment.
 
-A good closing question:
+Closing question:
 
 > If you were building two different Python applications, one using FastAPI and another using Django, why might you want each application to have its own virtual environment?
 
-This tests whether the student understands the actual problem uv helps solve.
-
-**Suggested next lesson:** Build a small FastAPI project using uv. This connects the introduction to something practical and helps the student see why professional Python developers use project and dependency management tools.
+The purpose of this question is to grasp the actual problem that uv helps solve.
