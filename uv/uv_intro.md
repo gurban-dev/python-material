@@ -142,22 +142,25 @@ Navigate into it:
 cd uv_project
 ```
 
-uv has generated some files. The important ones include:
+uv has generated a project directory containing several files and a src directory:
 
 ```text
 uv_project/
 ├── .python-version
-├── main.py
 ├── pyproject.toml
-└── README.md
+├── README.md
+└── src/
+    └── uv_project/
+        └── __init__.py
 ```
 
-- `main.py`: Our Python application.
-- `pyproject.toml`: Contains project configuration and dependencies.
-- `.python-version`: Specifies the Python version for the project.
-- `README.md`: Documentation about the project.
-
-A `.venv` directory and `uv.lock` may appear after running project commands that create or synchronize the environment.
+The important files and directories include:
+- pyproject.toml: Contains the project's configuration, metadata, and dependencies.
+- .python-version: Specifies the Python version to use for the project.
+- README.md: Provides documentation and information about the project.
+- src/: Contains the project's source code.
+- src/uv_project/: The main Python package directory.
+- __init__.py: Marks uv_project as a Python package.
 
 ### Step 3: Install a package
 
@@ -183,7 +186,7 @@ What happens:
 4. It updates `pyproject.toml`.
 5. It creates or updates `uv.lock`.
 
-This is one of the biggest advantages of uv: installing a dependency and recording it as part of the project happen together.
+This is one of the biggest advantages of uv: installing a dependency and recording it as part of the project happen simultaneously.
 
 ### Step 4: Run our application
 
